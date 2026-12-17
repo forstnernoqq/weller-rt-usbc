@@ -25,6 +25,7 @@ cmake --preset host && cmake --build --preset host && ctest --preset host
 export RISCV_TOOLCHAIN_DIR=~/opt/xpack-riscv-none-elf-gcc-14.2.0-3/bin     # if riscv-none-elf-gcc is not on the PATH
 cmake --preset fw && cmake --build --preset fw
 cmake --preset fw-heater && cmake --build --preset fw-heater                # heater ENABLED - only after the §10.3 checklist
+cmake --preset fw-heater-20k && cmake --build --preset fw-heater-20k        # the same with a 20 kHz carrier: ONLY with R15 = 470 ohm
 
 tools/check.sh            # everything above + ASan/UBSan + golden-file check
 build/host/wrt_sim_app    # interactive simulator (see the header of src/sim/sim_main.c)
@@ -48,14 +49,15 @@ bootloader is in ROM, so a failed or interrupted update can always be repeated; 
    - console `update`;
    - hold **+ and - (the two outer buttons) while plugging the cable in** and keep them down for 2 s (works on a PC port without PD; `BOOT_UPDATE_HOLD=0`
      disables it);
-   - fallback when the firmware does not start at all: bridge the **BOOT pads JP1** (PC17 to 3V3) while plugging in.
+   - a blank board, or when the firmware does not start at all: bridge the **BOOT pads JP1** (PC17 to 3V3) while plugging in, then
+     **remove the bridge**: PC17 is also USB D+, so USB cannot work while the pads are bridged.
 
    The update mode is refused while the heater is on. The display shows "USB UPDATE / CONNECT TO PC", the LED is on, Q3 and the
    heater FET are off; 0.6 s later the firmware resets into the bootloader (`FLASH_STATR.BOOT_MODE`, WCH's `SystemReset_StartMode`).
 2. Connect J1 to a PC (any USB port; the board runs from 5 V there) and run **`tools/flash_usb.sh`** (uses
    [wchisp](https://github.com/ch32-rs/wchisp), `cargo install wchisp`; Linux needs its udev rule). WCHISPStudio works as well.
-3. The board restarts into the new firmware. Settings and calibration live in the last 4 KB of the flash; whether wchisp leaves
-   them untouched has to be confirmed on the first update.
+3. The board restarts into the new firmware. Settings and calibration live in the last 4 KB of the flash. wchisp 0.3.0
+   erases only the sectors it needs (55 x 1 KB on the first USB flash, 2026-12-17), so they should survive an update.
 
 At every normal start the firmware clears the bootloader request bit again, so a later `reset` cannot end up in the bootloader.
 
@@ -104,7 +106,7 @@ Everything above `src/bsp` is plain C that is compiled and tested on the host; t
 |---|---|---|
 | USB PD | CH224K level pins + PG | own PD 2.0/3.0 sink (`drv/pd_sink.c`) on the CH32X035 PHY: fixed PDOs, highest one <= target and <= `PD_MAX_MV` (12 V), Get_Sink_Cap, Soft_Reset, Reject/Wait handled. **Never sends a Hard Reset** (the board lives on VBUS). No capabilities within 3 s: 5 V only, no heating. Negotiation starts at power-up, before the splash ends |
 | "Power good" | PG pin (EXTI) | an explicit contract (PS_RDY); a supply collapse is seen as VH < 70 % of the contract in the measurement hole (E05) |
-| Heater PWM | 50 ms frame, one ON pulse | **10 kHz carrier** (TIM1_CH1) inside the frame, **measurement hole** of 3.1 ms (2 ms blank, ADC, guard), forced by the TIM3 CC1 interrupt (pin to GPIO low). **Soft duty ramp** of 2 ms after and before the hole (`CARRIER_RAMP_US`, `lib/carrier.c`, TIM1 update interrupt) against audible ticking of the VH ceramics; costs 4 % of the maximum power. `CARRIER_SPREAD=1` (preset `fw-heater-spread`) also varies the carrier period (9.0 .. 11.2 kHz) |
+| Heater PWM | 50 ms frame, one ON pulse | **10 kHz carrier** (TIM1_CH1) inside the frame, **measurement hole** of 3.1 ms (2 ms blank, ADC, guard), forced by the TIM3 CC1 interrupt (pin to GPIO low). **Soft duty ramp** of 2 ms after and before the hole (`CARRIER_RAMP_US`, `lib/carrier.c`, TIM1 update interrupt) against audible ticking of the VH ceramics; costs 4 % of the maximum power. `CARRIER_SPREAD=1` (preset `fw-heater-spread`) also varies the carrier period (9.0 .. 11.2 kHz). **`CARRIER_HZ=20000` (preset `fw-heater-20k`): inaudible carrier, only for boards with R15 = 470 ohm** (1206); with the original 1k Q2 turns off too slowly and overheats |
 | Duty cap | power limit / user cap | + **source current**: carrier duty <= I_contract x R / V (R default 2.0 ohm = low end of RT tips), so a 3 A charger is not overloaded (v2 §3.1) |
 | Q3 series switch | - | on only in HEAT/REG/STBY with the PD interlock and no fault; 7th interlock `IL_VH` (Q3 on >= 60 ms and VH within 80..115 % of the contract) |
 | Stuck FET | - | **E09 FET SHORT**: OUT above 50 % of VH in the hole for 2 frames -> Q3 opened, latched |

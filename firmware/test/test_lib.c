@@ -172,6 +172,8 @@ static void test_carrier_compare(void)
     CHECK_NEAR(carrier_compare(4800, 500, CARRIER_Q15_ONE), 2400, 1);
     CHECK_NEAR(carrier_compare(4800, 500, CARRIER_Q15_ONE / 2u), 1200, 1);
     CHECK_EQ(carrier_compare(4800, 500, 0), 0);
+    for (uint32_t pm = 0; pm <= 1000; pm += 50)                  /* 20 kHz: half the period gives the same duty */
+        CHECK_NEAR(2 * carrier_compare(2400, pm, CARRIER_Q15_ONE), carrier_compare(4800, pm, CARRIER_Q15_ONE), 2);
     CHECK_EQ(carrier_compare(5400, 65535, 65535), 5400);         /* clamped: never above the period */
 }
 

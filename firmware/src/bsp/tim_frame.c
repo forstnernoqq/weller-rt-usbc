@@ -5,12 +5,12 @@
 #include "../config.h"
 #include "../lib/carrier.h"
 
-/* TIM1: 10 kHz carrier, CH1 PWM mode 1 on PB9 (default mapping), CCR and ARR preload. TIM3: 1 MHz frame timer, interrupt only.
- * While the output is on, the TIM1 update interrupt loads the compare value of the next carrier period (soft ramp, optional
- * spread). It never touches the pin: PB9 is handed over and taken back by TIM3 and frame_force_off() only, so a late or lost
+/* TIM1: 10 or 20 kHz carrier, CH1 PWM mode 1 on PB9 (default mapping), CCR and ARR preload. TIM3: 1 MHz frame timer, interrupt only.
+ * While the output is on, the TIM1 update interrupt (10 kHz: every carrier period, or every second one at 20 kHz) loads the next
+ * compare value (soft ramp, optional spread). It never touches the pin: PB9 is handed over and taken back by TIM3 and frame_force_off() only, so a late or lost
  * carrier interrupt cannot move the measurement hole or keep the heater on.
  * Bit positions as in ch32x035.h / the WCH TIM examples. */
-#define CARRIER_ARR   (SYSCLK_HZ / CARRIER_HZ)          /* 4800 ticks */
+#define CARRIER_ARR   (SYSCLK_HZ / (uint32_t)CARRIER_HZ)   /* 4800 ticks at 10 kHz, 2400 at 20 kHz */
 
 #define TIM_OC1M_PWM1 (TIM_OC1M_2 | TIM_OC1M_1)            /* 110: PWM mode 1 (bit names from ch32x035.h) */
 
@@ -22,7 +22,7 @@ static uint32_t g_t_hole;
 
 static void cutoff_init(void);
 
-/* registers are preloaded: the values apply from the next carrier period */
+/* registers are preloaded: the values apply from the next update event */
 static void carrier_load(uint32_t phase_us)
 {
     uint32_t period = CARRIER_ARR;
@@ -50,6 +50,7 @@ void frame_init(uint32_t frame_us, uint32_t t_hole_us, uint32_t t_meas_us)
     TIM1->CTLR1 = 0;
     TIM1->PSC = 0;
     TIM1->ATRLR = (uint16_t)(CARRIER_ARR - 1u);
+    TIM1->RPTCR = (uint16_t)(CARRIER_HZ / CARRIER_UPDATE_HZ - 1);   /* loaded by the UG below */
     TIM1->CH1CVR = 0;
     TIM1->CHCTLR1 = TIM_OC1M_PWM1 | TIM_OC1PE;
     TIM1->CCER = TIM_CC1E;                               /* active high */
@@ -145,7 +146,7 @@ void TIM3_IRQHandler(void)
     }
 }
 
-/* every carrier period while the output is on (10 kHz) */
+/* CARRIER_UPDATE_HZ while the output is on */
 void TIM1_UP_IRQHandler(void) __attribute__((interrupt));
 void TIM1_UP_IRQHandler(void)
 {

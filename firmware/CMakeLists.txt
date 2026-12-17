@@ -13,6 +13,7 @@ set(PD_MAX_MV 12000 CACHE STRING "PD request ceiling in mV (<= 15000)")
 set(DISPLAY_VARIANT 3 CACHE STRING "Display variant index (3 = 0.49 inch 64x32; 0 = 96x16)")
 set(VREFINT_CHECK 1 CACHE STRING "0 skips the VDD plausibility check (VREFINT = ADC channel 15, broken on some CH32X035 lots)")
 set(HW_CUTOFF 0 CACHE STRING "1 enables CMP1 + TIM1 break (needs JP2 closed and a higher CMP_TH, see README)")
+set(CARRIER_HZ 10000 CACHE STRING "heater PWM carrier: 10000, or 20000 ONLY with R15 = 470 ohm")
 set(CARRIER_RAMP_US 2000 CACHE STRING "soft duty ramp around the measurement hole in us (0 = hard edges)")
 set(CARRIER_SPREAD 0 CACHE STRING "1 varies the heater carrier period randomly (whine -> hiss)")
 set(LOG_LEVEL 2 CACHE STRING "0 ERR, 1 WRN, 2 INF, 3 DBG")
@@ -25,6 +26,7 @@ set(WRT_DEFS
     LOG_LEVEL=${LOG_LEVEL}
     VREFINT_CHECK=${VREFINT_CHECK}
     HW_CUTOFF=${HW_CUTOFF}
+    CARRIER_HZ=${CARRIER_HZ}
     CARRIER_RAMP_US=${CARRIER_RAMP_US}
     CARRIER_SPREAD=${CARRIER_SPREAD})
 

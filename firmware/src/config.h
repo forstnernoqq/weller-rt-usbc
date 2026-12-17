@@ -60,12 +60,22 @@
 #define T_BURST_US    600         /* ADC burst length (budget; the burst itself takes ~0.1 ms) */
 #define T_GUARD_US    500         /* margin before the next frame */
 #define FRAME_MS     (FRAME_US / 1000)
-#define CARRIER_HZ  10000u        /* heater PWM carrier on TIM1_CH1 (v2 §3.2). Above ~10 kHz Q2 overheats unless R15 is made smaller */
+#ifndef CARRIER_HZ
+#define CARRIER_HZ  10000         /* heater PWM carrier on TIM1_CH1 (v2 §3.2). 20000 (inaudible) ONLY with R15 = 470 ohm: with 1k Q2 turns
+                                     off too slowly and overheats */
+#endif
+#define CARRIER_UPDATE_HZ 10000   /* the ramp is updated at this rate (TIM1 repetition counter), whatever the carrier */
+#if CARRIER_HZ != 10000 && CARRIER_HZ != 20000
+#error "CARRIER_HZ must be 10000 or 20000"
+#endif
 #ifndef CARRIER_RAMP_US
 #define CARRIER_RAMP_US 2000      /* soft duty ramp after and before the measurement hole (v2 §3.6): less ticking; 0 = hard edges */
 #endif
 #ifndef CARRIER_SPREAD
 #define CARRIER_SPREAD 0          /* 1: random carrier period (9.0 .. 11.2 kHz, mean 10 kHz): the whine becomes a hiss */
+#endif
+#if CARRIER_SPREAD && CARRIER_HZ != 10000
+#error "CARRIER_SPREAD is made for the 10 kHz carrier"
 #endif
 
 /* ---- analog chain (v2 §4) ------------------------------------------------------ */

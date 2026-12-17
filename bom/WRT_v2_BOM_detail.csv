@@ -14,7 +14,7 @@ NTC 10k B3435,RT1,1,0603,C524452,NTCG163JX103DT1S,extended,0.2141,0.214,7228,JLC
 100k 1%,R27,1,0402,C25741,0402WGF1003TCE,basic,0.0040,0.004,,JLC,Q4 gate pull-down
 33R 1%,R14,1,0402,C25105,0402WGF330JTCE,basic,0.0010,0.001,,JLC,PWM pin to Q1 gate
 470R 1%,R29,1,0402,C25117,0402WGF4700TCE,basic,0.0010,0.001,,JLC,LED series
-1k 1% 1206 (250 mW),R15,1,1206,C4410,1206W4F1001T5E,basic,0.0047,0.005,,JLC,"Q2 gate pull-up to VH: 144 mW at 12 V, 0805 is too small"
+470R 1% 1206 (250 mW),R15,1,1206,C4502,1206W4F4700T5E,check,0.0040,0.004,,JLC,"Q2 gate pull-up to VH (was 1k C4410 on the first 5 boards): 306 mW at 12 V x duty, about 150 mW at the 50 % limit"
 3.3k 1%,R10,1,0402,C25890,0402WGF3301TCE,basic,0.0010,0.001,,JLC,thermocouple series R
 47k 1%,"R8,R16,R18",3,0402,C25792,0402WGF4702TCE,basic,0.0012,0.004,,JLC,Q3 gate pull-up (R8); amplifier feedback (gain 392.7 with R17); buck FB top (TPS62932: 0.8 V ref)
 120R 1%,R17,1,0402,C25079,0402WGF1200TCE,basic,0.0014,0.001,,JLC,"amp gain resistor (basic, replaces 82R = extended)"

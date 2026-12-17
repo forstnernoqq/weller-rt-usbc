@@ -30,13 +30,21 @@
       "inherits": "fw-heater",
       "binaryDir": "${sourceDir}/build/fw-heater-spread",
       "cacheVariables": { "CARRIER_SPREAD": "1" }
+    },
+    {
+      "name": "fw-heater-20k",
+      "displayName": "fw-heater with a 20 kHz carrier: ONLY for boards with R15 = 470 ohm",
+      "inherits": "fw-heater",
+      "binaryDir": "${sourceDir}/build/fw-heater-20k",
+      "cacheVariables": { "CARRIER_HZ": "20000" }
     }
   ],
   "buildPresets": [
     { "name": "host", "configurePreset": "host" },
     { "name": "fw", "configurePreset": "fw" },
     { "name": "fw-heater", "configurePreset": "fw-heater" },
-    { "name": "fw-heater-spread", "configurePreset": "fw-heater-spread" }
+    { "name": "fw-heater-spread", "configurePreset": "fw-heater-spread" },
+    { "name": "fw-heater-20k", "configurePreset": "fw-heater-20k" }
   ],
   "testPresets": [
     { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } }

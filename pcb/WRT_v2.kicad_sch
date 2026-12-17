@@ -22618,7 +22618,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k 1206"
+		(property "Value" "470R 1206"
 			(at 50.87 233.68 0)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -22697,7 +22697,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4410"
+		(property "LCSC" "C4502"
 			(at 52.07 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -22708,7 +22708,7 @@
 				)
 			)
 		)
-		(property "Note" "144 mW at 12 V: 1206"
+		(property "Note" "306 mW at 12 V x duty: 1206"
 			(at 52.07 233.68 0)
 			(hide yes)
 			(show_name no)

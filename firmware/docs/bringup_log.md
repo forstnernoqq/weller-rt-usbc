@@ -66,3 +66,23 @@ lost carrier interrupt cannot move the hole: TIM3 takes the pin), 3 and 4 (host 
 100 us while heating), 7 and 8 (host tests). Not re-checked: 6 (IWDG stall test); 9 (dummy load) is still open.
 Next: if it is still too loud, R15 1k -> 470 ohm (1206) and then a 20 kHz carrier. Measure the temperature of Q2 in any case.
 Result by ear, same day (owner's report): much quieter with the ramp, kept like this. `fw-heater-spread` was not tried, R15 is unchanged.
+
+## 2026-12-17  20 kHz carrier after R15 = 470 ohm
+Owner replaced R15 (1k -> 470 ohm). New build option `CARRIER_HZ` (10000 default, 20000 = preset `fw-heater-20k`); the ramp is still updated
+at 10 kHz (TIM1 repetition counter), so the interrupt load is unchanged.
+Build: preset `fw-heater-20k`, 54 380 bytes, sha256 35c7f874...
+Evidence: `tools/check.sh` passed. Diagnostic build without a tip and with Q3 off: PB9 itself switches with a 50 us period and 50 % duty at
+carrier 500 permille, ramp 0 -> 1200 -> 0 ticks, 429 frames, no faults. Then `fw-heater-20k` flashed: read-back identical, no faults, settings
+and calibration kept.
+Estimates for 12 V / 2.1 ohm, not measured: Q2 switching loss about 0.9 W (10 kHz with 1k: about 1.0 W), R15 about 0.15 W at 50 % duty.
+Not yet heated or heard; Q2 and R15 temperature to be checked. The schematic and BOM still say R15 = 1k.
+Spec 13.8 items re-checked: 1 to 5, 7 and 8 as in the soft-ramp entry (no change to the pin hand-over or the hole).
+Result, same day (owner's report): only a really faint clicking from the measurement gap, no other noise. Kept. No temperatures reported.
+R15 changed to 470 ohm (C4502) in the BOM. The other 4 boards still have 1k: 10 kHz build (`fw-heater`) for them unless R15 is replaced.
+
+## 2026-12-17  Second board: first flash over USB-C (checklist item 5, partial)
+Blank board in the ROM bootloader (1a86:55e0, bootloader 02.60) on a PC port, `tools/flash_usb.sh` with wchisp 0.3.0, preset `fw-heater`
+(10 kHz, R15 = 1k), 54 380 bytes, sha256 dcba4c9f...
+Result: PASS for flashing a blank board. 55 sectors of 1 KB erased (the settings store at 0xE800 is outside), written, verify OK, reset; the
+board left the bootloader by itself.
+Not checked: display and heating on this board, entering the update mode from the menu or with the outer buttons, settings after an update.

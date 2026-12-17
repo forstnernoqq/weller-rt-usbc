@@ -18756,7 +18756,7 @@
 				)
 			)
 		)
-		(property "Value" "1k 1206"
+		(property "Value" "470R 1206"
 			(at 0 1.83 270)
 			(layer "F.Fab")
 			(uuid "6f0e013e-bc30-4063-8e41-5c5777f1ef42")
@@ -18840,7 +18840,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4410"
+		(property "LCSC" "C4502"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18853,7 +18853,7 @@
 				)
 			)
 		)
-		(property "Note" "144 mW at 12 V: 1206"
+		(property "Note" "306 mW at 12 V x duty: 1206"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

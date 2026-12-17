@@ -167,6 +167,7 @@ VBUS ──┬──────────────► 3V3 buck (TPS62932) 
 ### 3.4 Gate drive of Q2: the part that decides the PWM frequency
 Today: PA6 → R14 33 Ω → Q1A (NMOS) pulls Q2's gate down (fast); **turn-off is through R15 = 10 kΩ** pulling the gate up: with C_iss ≈ 4.4 nF that is τ = 44 µs, **too slow for a kHz carrier**
 (period 100 µs). A weak drive also means high switching loss: `P ≈ ½ · V · I · t_sw · f` (12 V, 4.5 A, ≈ 2.5 µs overlap, 10 kHz ≈ 0.7 W *(verify)*).
+- **Update 2026-12-17: R15 = 470 Ω (C4502) and a 20 kHz carrier**, tested on one board; with 1 kΩ stay at 10 kHz. The calculation below is for the original 1 kΩ.
 - Start with **R15 = 1 kΩ**: τ = 4.4 µs, about 12 mA static at 12 V = **144 mW → 1206, not 0805** (BOM has C4410). R15 and C21 reference **VH** (Q2's source), not VBUS.
 - If the loss is still too high: an active pull-up (small PNP speed-up) or a gate-driver stage. Decide with a measurement of the gate waveform: add a test pad on the gate node.
 - Q1/Q4 are 2N7002K (JLC listing: 0.9 Ω at 10 V, 1.1 Ω at 4.5 V, a little more at the MCU's 3.3 V): fine for 12 mA. The L2N7002DW1T1G from your stock is an *extended* part at JLC and gains nothing. Recheck Rds(on) and Qg of the P-FET at your actual V_GS *(verify)*.

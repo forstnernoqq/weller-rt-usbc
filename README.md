@@ -30,14 +30,15 @@ The main parts are a CH32X035G8U6 (RISC-V, with USB PD built in), an OPA376 ther
 | Heating and holding temperature | Working, by observation only |
 | Temperature accuracy | Not measured. The display is only meaningful after calibrating with your own tip |
 | Heater stage (switching, losses, undershoot, jack temperature) | **Not measured**, see gate 6 of the [bring-up plan](pcb/BRINGUP_PLAN.md) |
-| Different chargers, USB update, fault handling | Tested in simulation only |
+| Flashing a blank board over USB-C | Working |
+| Different chargers, fault handling | Tested in simulation only |
 | Case | v4 printed; v5 (the files here) not printed yet |
 
 Known weak points:
 - **3.5 mm jack:** listed for 500 mA, but the heater draws around 3.5 A rms. Check how warm it gets.
 - **No clamp diode on the heater output:** the MOSFET has to absorb the switching spikes.
-- **Switching at 10 kHz:** the ceramic capacitors can be heard a little while heating up. Do not raise the frequency without first
-  changing R15 (1 kΩ) to about 470 Ω, or Q2 gets too hot.
+- **R15 and the switching frequency belong together:** with R15 = 470 Ω (the current parts list) use the 20 kHz firmware, which is almost
+  silent. Boards with the earlier 1 kΩ part must stay at 10 kHz, or Q2 gets too hot; the capacitors then whine a little while heating up.
 
 ## What is in here
 
@@ -72,11 +73,15 @@ Flash it with a WCH-LinkE on the Tag-Connect pads (J2) and [wlink](https://githu
 wlink --chip CH32X035 flash --address 0x08000000 build/fw/wrt_fw.bin
 ```
 
+Without a programmer, you can flash over USB-C: bridge the BOOT pads (JP1) while plugging into a PC, remove
+the bridge, then run `tools/flash_usb.sh [file.bin]`, which uses [wchisp](https://github.com/ch32-rs/wchisp).
+
 **3. Enable the heater.** The default build never switches the heater on. Work through the [bring-up plan](pcb/BRINGUP_PLAN.md) first, then:
 
 ```sh
-cmake --preset fw-heater && cmake --build --preset fw-heater
-wlink --chip CH32X035 flash --address 0x08000000 build/fw-heater/wrt_fw.bin
+# R15 = 470 Ω: 20 kHz, almost silent. With R15 = 1 kΩ use the preset fw-heater (10 kHz) instead!
+cmake --preset fw-heater-20k && cmake --build --preset fw-heater-20k
+wlink --chip CH32X035 flash --address 0x08000000 build/fw-heater-20k/wrt_fw.bin
 ```
 
 Unplug the programmer before heating: it can pause the processor that controls the heater.

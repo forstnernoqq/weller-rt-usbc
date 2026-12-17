@@ -8,7 +8,8 @@ If code and hardware docs disagree, stop and ask.
 
 ## Hard facts (checked against the routed board 2026-11-22, do not "correct" them from memory)
 - PB9 = TIM1_CH1 (default mapping), heater drive via Q1 -> Q2, active HIGH, 10 kHz carrier with a 2 ms soft ramp around the hole. R25 pulls the gate low.
-  Do not raise the carrier frequency with R15 = 1k: Q2 turns off slowly and its loss grows with the frequency.
+  20 kHz (`CARRIER_HZ=20000`, preset `fw-heater-20k`) only with R15 = 470 ohm, the BOM value since 2026-12-17. The first 5 boards were
+  assembled with 1k (one is reworked), so the default stays 10 kHz: with 1k Q2 turns off slowly and its loss grows with the frequency.
 - PB0 = Q3_EN (Q4 -> Q3 series switch, active high, R27 pull-down). PA6 = LED (active high). PB12 = OLED RES#.
 - PB3 = SDA, PB4 = SCL: software I2C (no open-drain mode on this part: output-low / input). OLED 0x3C or 0x3D. No EEPROM.
 - ADC (reference = VDD): PA0 ch0 T_CH1 (gain 392.7), PA2 ch2 OUT_SENSE, PA4 ch4 VH_SENSE (120k/15k), PA5 ch5 NTC (10k B3435 low side,

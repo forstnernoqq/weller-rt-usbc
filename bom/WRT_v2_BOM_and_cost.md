@@ -64,7 +64,7 @@ Type: basic = no fee, preferred = no fee in Economic PCBA, **extended** = $3.07 
 | R27 | 1 | 100k 1 % | 0402 | [C25741](https://www.lcsc.com/product-detail/C25741.html) | basic | 0.004 | Q4 gate pull-down |
 | R14 | 1 | 33R 1 % | 0402 | [C25105](https://www.lcsc.com/product-detail/C25105.html) | basic | 0.001 | PWM pin to Q1 gate |
 | R29 | 1 | 470R 1 % | 0402 | [C25117](https://www.lcsc.com/product-detail/C25117.html) | basic | 0.001 | LED series |
-| R15 | 1 | 1k 1 % **1206** (250 mW) | 1206 | [C4410](https://www.lcsc.com/product-detail/C4410.html) | basic | 0.005 | Q2 gate pull-up to VH: 144 mW at 12 V, an 0805 (125 mW) is too small |
+| R15 | 1 | 470R 1 % **1206** (250 mW) | 1206 | [C4502](https://www.lcsc.com/product-detail/C4502.html) | check | 0.004 | Q2 gate pull-up to VH; 1k (C4410) on the first 5 boards, changed 2026-12-17 for the 20 kHz carrier. 306 mW at 12 V x duty, about 150 mW at the 50 % limit of the firmware |
 | R10 | 1 | 3.3k 1 % | 0402 | [C25890](https://www.lcsc.com/product-detail/C25890.html) | basic | 0.001 | thermocouple series R |
 | R8,R16,R18 | 3 | 47k 1 % | 0402 | [C25792](https://www.lcsc.com/product-detail/C25792.html) | basic | 0.001 | Q3 gate pull-up; amplifier feedback (gain 392.7 with R17); buck FB top |
 | R17 | 1 | 120R 1 % | 0402 | [C25079](https://www.lcsc.com/product-detail/C25079.html) | basic | 0.001 | amplifier gain resistor |

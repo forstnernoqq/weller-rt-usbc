@@ -5,12 +5,14 @@
 # Get the board into the bootloader first, one of:
 #   - menu FW UPDATE (hold OK to confirm), or the console command `update` (heater off)
 #   - hold + and - (the two outer buttons) while plugging the USB cable in (2 s), no PD charger needed (a PC port is fine)
-#   - fallback if the firmware does not start: bridge the BOOT pads (JP1, PC17 to 3V3) while plugging in
+#   - blank board, or the firmware does not start: bridge the BOOT pads (JP1) while plugging in, then REMOVE the bridge. It ties
+#     USB D+ to 3V3, so USB cannot work while it is in place
 #
 # usage: tools/flash_usb.sh [file.bin]     (default: build/fw/wrt_fw.bin)
 set -e
+case "${1:-}" in ""|/*) BIN="${1:-}" ;; *) BIN="$PWD/$1" ;; esac
 cd "$(dirname "$0")/.."
-BIN="${1:-build/fw/wrt_fw.bin}"
+BIN="${BIN:-build/fw/wrt_fw.bin}"
 [ -f "$BIN" ] || { echo "no $BIN: build first (cmake --preset fw && cmake --build --preset fw)"; exit 1; }
 command -v wchisp >/dev/null || { echo "wchisp not found: cargo install wchisp"; exit 1; }
 echo "waiting for the WCH ISP device (USB bootloader)..."
@@ -20,7 +22,7 @@ until wchisp info >/dev/null 2>&1; do
     sleep 1
 done
 wchisp info
-# Only the program area is written: the settings store (0x0800E800..0x0800F7FF, the last 4 KB) survives unless wchisp erases the
-# whole chip [verify on the first update; if calibration is lost, note it in docs/bringup_log.md].
+# Only the program area is written: the settings store (0x0800E800..0x0800F7FF, the last 4 KB) is not erased: wchisp
+# 0.3.0 erases only the 1 KB sectors it needs (55 for a 54 KB image).
 wchisp flash "$BIN"
 echo "done: the board restarts into the new firmware (power-cycle it if it stays in the bootloader)"
