@@ -1,0 +1,44 @@
+Comment,Designators (draft),Qty/board,Package,LCSC,MPN,JLC type,"Unit $ (qty1, 2026-11-18)",Line $/board,Stock,Assembly,Function / note
+CH32X035G8U6,U2,1,QFN-28(4x4) 0.4mm,C7437027,CH32X035G8U6,extended,0.5393,0.539,8643,JLC,"MCU, PD sink inside"
+OPA376AIDCKR,U5,1,SC-70-5,C2057475,OPA376AIDCKR,extended,1.0445,1.044,12811,JLC,thermocouple amplifier
+DMP3017SFG-TP,"Q2,Q3",2,PDFN-8L 3x3,C49452329,DMP3017SFG-TP,extended,0.2035,0.407,415,JLC,"heater FET (Q2) + soft-start switch (Q3), P-FET 30 V 9 mohm (backup DMP3017SFGQ-MS C51908841; SiS443DN C142539 = $1.16)"
+2N7002K,"Q1,Q4",2,SOT-23,C22379475,2N7002K,preferred ext,0.0161,0.032,2150060,JLC,"gate drivers for Q2 / Q3 (replaces DMN65D8LDW, 2 pcs in stock)"
+H5VHD3BC,"D1,D2",2,SOD-323,C20615804,H5VHD3BC,preferred ext,0.0299,0.060,91304,JLC,5 V bidirectional ESD on CC1/CC2
+KT-0603R,D5,1,0603,C2286,KT-0603R,basic,0.0073,0.007,5724023,JLC,status LED (red)
+47uF 50V X5R 1210 (own stock),C40-C43,4,1210,-,home stock,-,0.0000,0.000,,HAND,"heater bulk bank behind Q3, 2.5 mm high (replaces the 7.7 mm polymer)"
+NTC 10k B3435,RT1,1,0603,C524452,NTCG163JX103DT1S,extended,0.2141,0.214,7228,JLC,cold-junction sensor at J3
+"USB-C 16P receptacle (own stock, 50 pcs)",J1,1,SMD 16P (+4 shell legs),-,home stock,-,0.0000,0.000,,HAND,"Type-C with D+/D- to PC16/PC17, hand-fitted"
+5.1k 1%,"R6,R7",2,0402,C25905,0402WGF5101TCE,basic,0.0009,0.002,,JLC,CC1/CC2 Rd (sink)
+4.7k 1%,"R3,R5,R28,R38,R39",5,0402,C25900,0402WGF4701TCE,basic,0.0011,0.006,,JLC,I2C pull-ups (2) + button pull-ups (3)
+10k 1%,"R12,R23,R24,R25,R26",5,0402,C25744,0402WGF1002TCE,basic,0.0029,0.014,,JLC,"OLED RES# pull-up, NTC reference, PC17 BOOT pull-down, Q2 gate pull-down, Q3 slew Rs (R26)"
+100k 1%,R27,1,0402,C25741,0402WGF1003TCE,basic,0.0040,0.004,,JLC,Q4 gate pull-down
+33R 1%,R14,1,0402,C25105,0402WGF330JTCE,basic,0.0010,0.001,,JLC,PWM pin to Q1 gate
+470R 1%,R29,1,0402,C25117,0402WGF4700TCE,basic,0.0010,0.001,,JLC,LED series
+1k 1% 1206 (250 mW),R15,1,1206,C4410,1206W4F1001T5E,basic,0.0047,0.005,,JLC,"Q2 gate pull-up to VH: 144 mW at 12 V, 0805 is too small"
+3.3k 1%,R10,1,0402,C25890,0402WGF3301TCE,basic,0.0010,0.001,,JLC,thermocouple series R
+47k 1%,"R8,R16,R18",3,0402,C25792,0402WGF4702TCE,basic,0.0012,0.004,,JLC,Q3 gate pull-up (R8); amplifier feedback (gain 392.7 with R17); buck FB top (TPS62932: 0.8 V ref)
+120R 1%,R17,1,0402,C25079,0402WGF1200TCE,basic,0.0014,0.001,,JLC,"amp gain resistor (basic, replaces 82R = extended)"
+10M 1% 0603,"R30,R31,R32",3,0603,C7250,0603WAF1005T5E,basic,0.0018,0.005,,JLC,R_BIAS: 3 in series = 30M (replaces 33M = extended)
+120k 1%,"R33,R34",2,0402,C25750,0402WGF1203TCE,preferred ext,0.0008,0.002,,JLC,OUT / VH sense divider top
+15k 1%,"R22,R35,R36",3,0402,C25756,0402WGF1502TCE,basic,0.0008,0.002,,JLC,OUT / VH sense divider bottom (2); buck FB bottom (47k/15k = 3.31 V)
+510k 1%,R13,1,0402,C11616,0402WGF5103TCE,preferred ext,0.0008,0.001,,JLC,"OLED IREF (560k is extended; 510k +10% current, contrast reg. absorbs)"
+1M 1%,R20,1,0402,C26083,0402WGF1004TCE,basic,0.0011,0.001,,JLC,USB shield RC
+10R 1%,R37,1,0402,C25077,0402WGF100JTCE,basic,0.0009,0.001,,JLC,3.3VA filter (replaces ferrite bead = extended)
+100nF 16V X7R,"C1,C3,C7,C10,C12,C16,C19,C31,C35,C36,C37",11,0402,C1525,CL05B104KO5NNNC,basic,0.0060,0.066,,JLC,decoupling / debounce / ADC pins / buck boot
+100nF 50V X7R,C45,1,0402,C307331,CL05B104KB54PNC,basic,0.0076,0.008,,JLC,100 nF at the buck VIN
+470nF 25V X7R,C38,1,0603,C1623,CL10B474KA8NNNC,basic,0.0089,0.009,,JLC,"Q3 Miller capacitor (gate-drain); 470 nF, see board_spin_v2.md 3.3"
+1nF 50V X7R,"C21,C32,C42",3,0402,C1523,0402B102K500NT,basic,0.0024,0.007,,JLC,"Q2 gate, USB shield, C_ADC"
+470pF 50V X7R,C41,1,0402,C1537,0402B471K500NT,preferred ext,0.0044,0.004,,JLC,C_F across R16 (tau 22 us; 1 nF would make the two poles ~550 us)
+10nF 50V X7R,"C43,C44",2,0402,C15195,CL05B103KB5NNNC,basic,0.0035,0.007,,JLC,C_IN at amplifier input; buck soft-start (>= 6.8 nF)
+1uF 25V X5R,"C29,C30",2,0402,C52923,CL05A105KA5NQNC,basic,0.0143,0.029,,JLC,OLED charge-pump flying caps
+2.2uF 16V X5R,"C14,C15",2,0603,C23630,CL10A225KO8NNNC,basic,0.0093,0.019,,JLC,OLED VCOMH / VCC (~7.5 V: 6.3 V 0402 part is too low)
+4.7uF 16V X5R,C13,1,0603,C19666,CL10A475KO8NNNC,basic,0.0236,0.024,,JLC,MCU VDD bulk (datasheet: 4.7uF + 0.1uF)
+10uF 10V X5R,"C8,C11,C17,C46",4,0603,C19702,CL10A106KP8NNNC,basic,0.0824,0.330,,JLC,3V3 output (3: TPS62932 wants >= 15 uF effective) + 3.3VA (1)
+10uF 25V X5R,"C4,C5,C33,C34",4,0805,C15850,CL21A106KAYNNNE,basic,0.0773,0.309,,JLC,VBUS input (2) + at heater FET (2); ~4 uF effective at 12 V
+FPC 14P 0.5mm bottom-contact ZIF,J5,1,SMD 0.5mm,C262663,AFC01-S14FCA-00,extended,0.1292,0.129,52055,HAND,OLED flex connector (pitch/pin count to be confirmed)
+TPS62932DRLR,U3,1,SOT-583 8-pin,-,home stock (49 pcs),-,0.0000,0.000,,HAND,"3V3 buck, hand-fitted (PFM + spread spectrum: check 3V3 ripple on the scope)"
+3.5 mm jack (old stock),J3,1,"SMD, v1.0 PJ-313D footprint",-,home stock,-,0.0000,0.000,,HAND,"iron connector, hand-fitted; check its current rating"
+USBLC6-2SC6,U6,1,SOT-23-6,-,home stock (45 pcs),-,0.0000,0.000,,HAND,ESD on D+/D- (pin 5 to VBUS)
+"4.7uH 2520 (2.5x2.0x1.2 mm), Isat 0.92 A",L2,1,L_1008_2520Metric_Pad1.43x2.20mm_HandSolder,-,home stock,-,0.0000,0.000,,HAND,"buck inductor, hand-fitted from home stock (JLC part would be FTC303020D6R8MBCA C7423322, extended)"
+SMT button 3.0x4.0 mm,"SW1,SW2,SW3",3,SMD 3.0x4.0,-,home stock (60 pcs),-,0.0000,0.000,,HAND,"buttons, user side; same part as v1.0"
+0.49in OLED 64x32 SSD1306 (not at JLC),DS1,1,flex 14P,-,module,-,3.0000,3.000,,HAND,estimate only: price of the module is not from JLC

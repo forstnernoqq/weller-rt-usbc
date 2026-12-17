@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "WRT_v2")(type "KiCad")(uri "${KIPRJMOD}/WRT_v2.kicad_sym")(options "")(descr "WRT v2 project symbols (OPA376, 5-pad P-FET)"))
+	(lib (name "WRT_passives")(type "KiCad")(uri "${KIPRJMOD}/WRT_passives.kicad_sym")(options "")(descr "Compact R / C symbols with package, tolerance and dielectric"))
+)

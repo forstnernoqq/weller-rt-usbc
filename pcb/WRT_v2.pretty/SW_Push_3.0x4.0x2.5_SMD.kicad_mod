@@ -1,0 +1,172 @@
+(footprint "SW_Push_3.0x4.0x2.5_SMD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "9a25fd68-9e0d-4144-89eb-fb739f3354c5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Push_3.0x4.0x2.5_SMD"
+		(at 0 4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "30952076-79a2-4ea9-b974-cef1ab901ff9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6625376c-c810-4fe4-a1dd-b29e24bb64ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5b408abd-ef63-49ee-bca7-bd34c47ac2e3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(sheetname "Stammblatt")
+	(sheetfile "WRT_v1.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 3 1.5) (xy -3 1.5) (xy -3 -1.5) (xy 3 -1.5)
+		)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f55102d7-0904-4667-9e29-c75404b9e2dd")
+	)
+	(fp_circle
+		(center -0.499999 0)
+		(end 0.499999 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "3c0c8d13-010e-4907-a4c3-2bc7361c4b5f")
+	)
+	(fp_circle
+		(center 0.499999 0)
+		(end 1.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "e345ee26-3bd5-43de-94d4-66bcf7e4be61")
+	)
+	(fp_poly
+		(pts
+			(xy 0.5 1) (xy -0.5 1) (xy -0.5 -1) (xy 0.5 -1)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "392421b2-52e4-4043-a6f5-24400540985f")
+	)
+	(fp_poly
+		(pts
+			(xy 2 1.5) (xy -2 1.5) (xy -2 -1.5) (xy 2 -1.5)
+		)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "287df28c-5cdd-48d3-82cd-fdf174875f51")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "a0d38d34-e741-4e2b-99a8-29b1bcf865b4")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.125)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.5 -1)
+		(size 1.5 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "8c42379d-4e9d-4758-992d-cb1cc2a9d342")
+	)
+	(pad "1" smd roundrect
+		(at 2.5 -1)
+		(size 1.5 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "d042960c-e890-472a-a89a-3aa12ca6bd61")
+	)
+	(pad "2" smd roundrect
+		(at -2.5 1)
+		(size 1.5 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "455fb9fa-f145-4752-8e18-1a1adfa4d116")
+	)
+	(pad "2" smd roundrect
+		(at 2.5 1)
+		(size 1.5 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "e06a2658-13de-4402-86b1-53b783bb742e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_USER_3D}/Switch_2939.step"
+		(offset
+			(xyz -1.95 1.45 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)

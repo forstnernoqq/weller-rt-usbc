@@ -1,0 +1,20 @@
+(version 1)
+# JLCPCB 4-layer extras (board-setup values cover the rest)
+(rule "JLC pad hole to pad hole"
+	(constraint hole_to_hole (min 0.45mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad'"))
+(rule "JLC min NPTH diameter"
+	(constraint hole_size (min 0.5mm))
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'"))
+
+# WRT net rules (layout review item 8)
+(rule "analog keep-away"
+	(constraint clearance (min 0.5mm))
+	(condition "A.NetClass == 'Analog_sensitive' && (B.NetClass == 'Buck_SW' || B.NetClass == 'PWM_gate' || B.NetClass == 'Power_heater')"))
+# the two sense-divider top resistors bridge heater and analog nets by design: allow their own pad gap
+(rule "sense divider top resistor pads"
+	(constraint clearance (min 0.2mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('R33') && B.memberOfFootprint('R33')) || (A.memberOfFootprint('R34') && B.memberOfFootprint('R34')))"))
+(rule "USB D+/D- length skew"
+	(constraint skew (max 0.5mm))
+	(condition "A.inDiffPair('/USB_D*')"))

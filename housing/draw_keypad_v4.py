@@ -1,0 +1,66 @@
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Polygon, FancyBboxPatch
+TRAY="#2b2d33"; KEY="#f08c1a"; PCB="#2e7d4f"; PART="#9aa3ad"; GLASS="#bfe3ee"; VHB="#d7d2c4"; LID="#8f95a1"
+zF,zC=5.0,3.8; k0,kT,kC=2.6,3.75,5.6; zG=2.21; zB=2.51; zFu=2.91
+wx0,wx1=-10.49,1.89; wy0,wy1=-1.91,4.87
+at=(zC-zFu)/(zF-zFu)
+fig=plt.figure(figsize=(17,15)); gs=fig.add_gridspec(3,6,height_ratios=[1.35,1.1,1.25],hspace=.33,wspace=.75)
+def box(ax,x0,y0,x1,y1,**k): ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,**k))
+def note(ax,t,xy,xt,**k): ax.annotate(t,xy,xt,fontsize=9.5,ha=k.pop("ha","center"),va="center",arrowprops=dict(arrowstyle="-",lw=.8,color="#333"),**k)
+def stad(ax,cx,cy,L,W,**k): ax.add_patch(FancyBboxPatch((cx-L/2,cy-W/2),L,W,boxstyle=f"round,pad=0,rounding_size={W/2-1e-3}",**k))
+# A: plan view
+a=fig.add_subplot(gs[0,:]); a.set_title("1. Keypad in the tray, seen from the front through the front plate (same frame as the PCB: X right, Y up, mm)",loc="left",fontsize=12,weight="bold")
+a.add_patch(FancyBboxPatch((-30,-11.2),61,22.4,boxstyle="round,pad=0,rounding_size=4",fc=TRAY,ec="k"))
+a.add_patch(FancyBboxPatch((-28.2,-9.2),57,18.4,boxstyle="round,pad=0,rounding_size=2.2",fc="#eef0f2",ec="k"))
+for s in(1,-1):
+    for x0,x1 in((-26,4),(13.9,26)): box(a,x0,min(s*7.7,s*9.2),x1,max(s*7.7,s*9.2),fc="#6b6f79",ec="none")
+    box(a,9.6,s*2.3-.7,11.9,s*2.3+.7,fc=TRAY,ec="k",zorder=4)
+box(a,13.5,-7,14.3,7,fc=TRAY,ec="k",zorder=4)
+box(a,wx0-1.8*at-.85,wy0-1.8*at-.85,wx1+1.1*at+.85,wy1+1.8*at+.85,fc=TRAY,ec="k")
+box(a,wx0,wy0,wx1,wy1,fc=GLASS,ec="k"); box(a,-9.89,-1.31,1.29,4.27,fc="#111",ec="none")
+a.text(-4.3,1.48,"OLED active area",color="w",ha="center",va="center",fontsize=9)
+box(a,-11.5,-5.75,2.9,5.75,fc="none",ec="#2a7f9e",ls="--",lw=1.2)
+box(a,-28,-4.47,-20.65,4.47,fc=PART,ec="k"); a.text(-24.3,0,"USB-C",ha="center",va="center")
+box(a,17,-3.5,28.5,3.5,fc=PART,ec="k"); box(a,28.5,-2.75,31,2.75,fc=PART,ec="k"); a.text(22.7,0,"jack",ha="center",va="center")
+for y in(-4.6,.1,4.8):
+    box(a,13.75,y-1.6,16.25,y+1.6,fc="#c9a15a",ec="k",alpha=.85,zorder=3)
+    box(a,10.35,y-1.6,12.85,y+1.6,fc="none",ec="#b23b3b",ls=":",lw=1.3,zorder=6)
+kw=dict(fc=KEY,ec="#7a4300",zorder=5)
+box(a,12,-9.1,13.4,9.1,**kw)
+for y in(-4.6,0,4.6):
+    box(a,6.2,y-1.35,12.05,y+1.35,**kw); stad(a,6.2,y,3.7,2.7,**kw); stad(a,6.1,y,4.2,3.0,fc="none",ec="w",lw=1.2,zorder=7)
+for s in(1,-1):
+    box(a,4.6,min(s*8.1,s*9.1),12.05,max(s*8.1,s*9.1),**kw); box(a,4.4,min(s*8.75,s*9.2),6.4,max(s*8.75,s*9.2),fc="#1f5fd0",ec="k",zorder=6)
+note(a,"clip bump (tray),\nholds the finger",(5.4,9.0),(-1.5,12.9)); note(a,"snap finger",(8.6,8.6),(7.2,12.9)); note(a,"spine",(12.7,8.2),(13.0,12.9))
+note(a,"post between arms",(10.6,-2.6),(3.5,-12.9),zorder=9); note(a,"rib behind\nthe spine",(13.9,-6.8),(13.0,-12.9)); note(a,"C51, C53, C55\n(fitted)",(15.6,-5.9),(21.5,-12.9))
+note(a,"inner row, empty\n(dotted red)",(12.6,6.2),(21.5,12.9)); note(a,"PCB ledge",(-18,8.4),(-18,12.9)); note(a,"glass outline (dashed)",(-11.4,-5.0),(-14,-12.9))
+a.set_xlim(-31.5,33); a.set_ylim(-14.6,14.6); a.set_aspect("equal")
+# B: section Y=0
+b=fig.add_subplot(gs[1,:]); b.set_title("2. Section along the middle button (Y = 0), Z up = towards the front",loc="left",fontsize=12,weight="bold")
+box(b,-15,-1.6,19.5,0,fc=PCB,ec="k"); box(b,-11.5,0,2.9,1.0,fc=VHB,ec="k"); box(b,-11.5,1.0,2.9,zG,fc=GLASS,ec="k")
+b.text(-4.3,.5,"VHB 1.0",ha="center",va="center",fontsize=9.5); b.text(-4.3,1.6,"OLED glass 1.21, top at Z 2.21",ha="center",va="center",fontsize=9.5)
+f=lambda z,o:o*(z-zFu)/(zF-zFu)
+b.add_patch(Polygon([(-15,zC),(wx0-1.8*at-.85,zC),(wx0-1.8*at-.85,zB),(wx0,zB),(wx0,zFu),(wx0-1.8,zF),(-15,zF)],fc=TRAY,ec="k"))
+b.add_patch(Polygon([(wx1,zB),(wx1+1.1*at+.85,zB),(wx1+1.1*at+.85,zC),(4.0,zC),(4.0,4.7),(3.7,zF),(wx1+1.1,zF),(wx1,zFu)],fc=TRAY,ec="k"))
+b.add_patch(Polygon([(8.2,zC),(13.5,zC),(13.5,2.9),(14.3,2.9),(14.3,zC),(16.7,zC),(16.7,zF),(8.5,zF),(8.2,4.7)],fc=TRAY,ec="k"))
+box(b,4.2,0,8.2,2.0,fc=PART,ec="k"); box(b,4.7,2.0,7.7,2.5,fc="#5d6570",ec="k"); b.text(6.2,1,"SW2",ha="center",va="center")
+b.add_patch(Polygon([(5.6,k0),(12,k0),(13.4,k0),(13.4,kT),(12,kT),(12,k0+.6),(8.05,k0+.6),(8.05,5.25),(7.7,kC),(4.7,kC),(4.35,5.25),(4.35,2.8),(5.6,2.8)],fc=KEY,ec="#7a4300"))
+box(b,13.75,0,16.25,2.5,fc="#c9a15a",ec="k"); b.text(15,1.2,"C53",ha="center",va="center"); box(b,17,0,19.5,5,fc=PART,ec="k"); b.text(18.2,2.5,"jack",ha="center",va="center")
+note(b,"bezel edge 0.3 above the glass",(wx0+.0,2.55),(-6.2,4.3)); note(b,"arm 0.6 thick, bends 0.35 when pressed",(10.5,3.0),(12.6,5.6)); note(b,"0.1 gap to\nthe switch",(7.6,2.55),(10.9,1.2))
+b.set_xlim(-15,19.5); b.set_ylim(-2,6.1); b.set_aspect("equal")
+# C clip
+c=fig.add_subplot(gs[2,:3]); c.set_title("3. Clip at the +Y wall (section at X = 5.4)",loc="left",fontsize=12,weight="bold")
+box(c,9.2,-2.2,11.2,5,fc=TRAY,ec=TRAY); box(c,6.4,zC,11.2,5,fc=TRAY,ec=TRAY)
+zb=2.57; c.add_patch(Polygon([(8.75,zb),(9.2,zb+.45),(9.2,zb-.45)],fc="#1f5fd0",ec="k"))
+c.add_patch(Polygon([(8.1,k0),(8.7,k0),(9.1,k0+.4),(9.1,kT-.4),(8.7,kT),(8.1,kT)],fc=KEY,ec="#7a4300")); box(c,6.4,-1.6,9,0,fc=PCB,ec="k"); c.text(7.7,-.8,"PCB",ha="center",va="center",color="w")
+c.annotate("",(8.4,1.9),(8.4,.5),arrowprops=dict(arrowstyle="->",lw=1.6)); c.text(8.15,1.1,"keypad is pressed\nin from the back",ha="right",va="center",fontsize=9.5)
+note(c,"snap finger",(8.3,3.2),(5.9,3.2)); note(c,"clip bump,\n45° faces",(9.05,2.5),(12.6,2.2)); c.text(10.2,4.4,"tray",color="w",ha="center")
+c.set_xlim(4.2,14); c.set_ylim(-2.2,5.2); c.set_aspect("equal")
+d=fig.add_subplot(gs[2,3:]); d.axis("off")
+d.text(0,1,"Assembly",fontsize=12,weight="bold",va="top")
+d.text(0,.9,"1. Tray with its front face on the table.\n2. Keypad in from the back, buttons first, until both\n    fingers click behind the bumps. It now stays in place.\n3. PCB straight in, jack nose through its slot.\n4. Press the lid in (same lid as v3).",fontsize=11,va="top",linespacing=1.5)
+d.text(0,.42,"Printing the keypad",fontsize=12,weight="bold",va="top")
+d.text(0,.32,"Flat side on the bed, buttons up, no supports.\n0.2 mm layers (the arms are exactly 3 layers), 100 % infill.",fontsize=11,va="top",linespacing=1.5)
+for x in(a,b,c): x.grid(alpha=.18); x.set_axisbelow(True)
+fig.savefig("keypad_layout_v4.png",dpi=110,bbox_inches="tight",facecolor="w")

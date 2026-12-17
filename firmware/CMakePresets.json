@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "Host tests and simulator",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/host",
+      "cacheVariables": { "HOST_SIM": "ON", "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "fw",
+      "displayName": "CH32X035 firmware (heater disabled)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/fw",
+      "toolchainFile": "${sourceDir}/cmake/riscv-none-elf.cmake",
+      "cacheVariables": { "HOST_SIM": "OFF", "CMAKE_BUILD_TYPE": "MinSizeRel" }
+    },
+    {
+      "name": "fw-heater",
+      "displayName": "CH32X035 firmware with the heater enabled (after the dummy-load checklist!)",
+      "inherits": "fw",
+      "binaryDir": "${sourceDir}/build/fw-heater",
+      "cacheVariables": { "HEATER_ENABLED": "1" }
+    },
+    {
+      "name": "fw-heater-spread",
+      "displayName": "fw-heater with a randomly varied carrier period (acoustic noise comparison)",
+      "inherits": "fw-heater",
+      "binaryDir": "${sourceDir}/build/fw-heater-spread",
+      "cacheVariables": { "CARRIER_SPREAD": "1" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "fw", "configurePreset": "fw" },
+    { "name": "fw-heater", "configurePreset": "fw-heater" },
+    { "name": "fw-heater-spread", "configurePreset": "fw-heater-spread" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } }
+  ]
+}
