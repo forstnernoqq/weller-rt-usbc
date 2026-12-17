@@ -6833,7 +6833,7 @@
 		)
 		(uuid "5ad825cd-8095-40c4-b838-4f8121d2e195")
 	)
-	(text "R15 pulls to VH (Q2 source), not VBUS.  PWM ~10 kHz on PB9 / TIM1_CH1 with a measurement hole each 50 ms frame."
+	(text "R15 pulls to VH (Q2 source), not VBUS.  PWM 20 kHz on PB9 / TIM1_CH1 with a measurement hole each 50 ms frame."
 		(exclude_from_sim no)
 		(at 138.43 187.96 0)
 		(effects
