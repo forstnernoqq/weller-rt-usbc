@@ -90,3 +90,4 @@ Not checked: display and heating on this board, entering the update mode from th
 ## 2026-12-17  All 5 boards reworked and flashed (owner's report)
 R15 replaced by 470 ohm on all 5 boards, all flashed. This replaces the note above that the other 4 boards need the 10 kHz build: `fw-heater-20k`
 is the build for every board. Not reported: which build each board got, display, heating and calibration of boards 2 to 5.
+USB flashing of the blank boards worked by just plugging them into a PC, without bridging the BOOT pads (owner's report).

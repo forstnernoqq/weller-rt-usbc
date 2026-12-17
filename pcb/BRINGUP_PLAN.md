@@ -100,7 +100,7 @@ For every charger and both cable orientations. Scope on VBUS (TP9), single-shot,
 | 5.6 | PD tester: voltage and current agree with the board's `pd` output and with the DMM at TP9 | | |
 | 5.7 | Step-down 12 V → 5 V (menu/`pd` target change) **with Q3 on and the bank charged**: VBUS on the scope | Q3's body diode runs from VH to VBUS (source = VBUS), so the bank can hold VBUS above 5 V after the charger drops it. Record how long VBUS stays high | |
 | 5.8 | Unplug at 12 V: VBUS and VH decay (scope, single-shot) | record; the bank keeps the buck alive for a while through the body diode | |
-| 5.9 | Bootloader and USB data: bridge JP1 while plugging into a PC, `lsusb` (WCH ISP, typically 4348:55e0); then without JP1 the board must not enumerate as ISP | works / does not | |
+| 5.9 | Bootloader and USB data: bridge JP1 while plugging into a PC, `lsusb` (WCH ISP, typically 4348:55e0); then, with firmware on the board, it must not enumerate as ISP without JP1 (a blank board does) | works / does not | |
 | 5.10 | D+/D− on J1 reach PC17/PC16 (no scope needed; at most a continuity beep) and U6 pin 5 sees VBUS | | |
 
 ## Gate 6: heater stage on the dummy load

@@ -49,7 +49,8 @@ bootloader is in ROM, so a failed or interrupted update can always be repeated; 
    - console `update`;
    - hold **+ and - (the two outer buttons) while plugging the cable in** and keep them down for 2 s (works on a PC port without PD; `BOOT_UPDATE_HOLD=0`
      disables it);
-   - a blank board, or when the firmware does not start at all: bridge the **BOOT pads JP1** (PC17 to 3V3) while plugging in, then
+   - a **blank board** needs nothing: it starts the bootloader by itself when plugged in;
+   - fallback when a board has firmware that does not start: bridge the **BOOT pads JP1** (PC17 to 3V3) while plugging in, then
      **remove the bridge**: PC17 is also USB D+, so USB cannot work while the pads are bridged.
 
    The update mode is refused while the heater is on. The display shows "USB UPDATE / CONNECT TO PC", the LED is on, Q3 and the

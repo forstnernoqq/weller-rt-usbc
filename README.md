@@ -73,8 +73,8 @@ Flash it with a WCH-LinkE on the Tag-Connect pads (J2) and [wlink](https://githu
 wlink --chip CH32X035 flash --address 0x08000000 build/fw/wrt_fw.bin
 ```
 
-Without a programmer, you can flash over USB-C: bridge the BOOT pads (JP1) while plugging into a PC, remove
-the bridge, then run `tools/flash_usb.sh [file.bin]`, which uses [wchisp](https://github.com/ch32-rs/wchisp).
+Without a programmer, you can flash over USB-C: plug the blank board into a PC and run `tools/flash_usb.sh [file.bin]`, which uses
+[wchisp](https://github.com/ch32-rs/wchisp). For later updates, hold both outer buttons for 2 seconds while plugging in.
 
 **3. Enable the heater.** The default build never switches the heater on. Work through the [bring-up plan](pcb/BRINGUP_PLAN.md) first, then:
 

@@ -5,8 +5,9 @@
 # Get the board into the bootloader first, one of:
 #   - menu FW UPDATE (hold OK to confirm), or the console command `update` (heater off)
 #   - hold + and - (the two outer buttons) while plugging the USB cable in (2 s), no PD charger needed (a PC port is fine)
-#   - blank board, or the firmware does not start: bridge the BOOT pads (JP1) while plugging in, then REMOVE the bridge. It ties
-#     USB D+ to 3V3, so USB cannot work while it is in place
+#   - blank board: just plug it in, it starts the bootloader by itself
+#   - fallback if there is firmware that does not start: bridge the BOOT pads (JP1) while plugging in, then REMOVE the bridge. It
+#     ties USB D+ to 3V3, so USB cannot work while it is in place
 #
 # usage: tools/flash_usb.sh [file.bin]     (default: build/fw/wrt_fw.bin)
 set -e
